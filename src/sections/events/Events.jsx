@@ -1,52 +1,51 @@
 import "./events.css";
 import events from "../../data/events";
+import eventStatsContent from "../../data/eventStats";
 import { useState } from "react";
 import { motion } from "framer-motion";
 
-const categories = [
-  "All",
-  "Sports",
-  "Technology",
-  "Leadership",
-  "Social Impact",
-  "Fitness",
-  "Festival",
-  "Finance",
-  "Education",
-  "Career",
-  // "Operations",
-];
-
 const Events = () => {
-  const [activeFilter, setActiveFilter] = useState("All");
+  const [activeFilter, setActiveFilter] = useState(eventStatsContent.allFilter);
+  const categories = [
+    eventStatsContent.allFilter,
+    ...new Set(events.map((event) => event.category)),
+  ];
+  const currentFilter = categories.includes(activeFilter)
+    ? activeFilter
+    : eventStatsContent.allFilter;
 
   const filteredEvents =
-    activeFilter === "All"
+    currentFilter === eventStatsContent.allFilter
       ? events
-      : events.filter((event) => event.category === activeFilter);
+      : events.filter((event) => event.category === currentFilter);
+  const completedMissions = events.filter(
+    (event) => event.status.toLowerCase() === "completed",
+  ).length;
 
   return (
     <section className="events-section">
       <div className="container">
         <div className="events-header">
-          <p className="events-label">OPERATOR MISSIONS</p>
+          <p className="events-label">{eventStatsContent.label}</p>
 
-          <h2>27+ Events Operated Across Multiple Industries</h2>
+          <h2>
+            {eventStatsContent.headingTemplate.replace("{count}", events.length)}
+          </h2>
 
           <div className="operator-stats">
             <div className="stat-card">
-              <h3>27+</h3>
-              <p>Missions Completed</p>
+              <h3>{completedMissions}+</h3>
+              <p>{eventStatsContent.missionsLabel}</p>
             </div>
 
             <div className="stat-card">
-              <h3>50k+</h3>
-              <p>People Impacted</p>
+              <h3>{eventStatsContent.peopleImpacted}</h3>
+              <p>{eventStatsContent.peopleImpactedLabel}</p>
             </div>
 
             <div className="stat-card">
-              <h3>4+</h3>
-              <p>Leadership Roles</p>
+              <h3>{eventStatsContent.leadershipRoles}</h3>
+              <p>{eventStatsContent.leadershipRolesLabel}</p>
             </div>
           </div>
         </div>
@@ -55,9 +54,7 @@ const Events = () => {
           {categories.map((category, index) => (
             <button
               key={index}
-              className={`filter-btn ${
-                activeFilter === category ? "active" : ""
-              }`}
+              className={`filter-btn ${currentFilter === category ? "active" : ""}`}
               onClick={() => setActiveFilter(category)}
             >
               {category}
@@ -69,7 +66,7 @@ const Events = () => {
           {filteredEvents.map((event, index) => (
             <motion.div
               className="event-card"
-              key={index}
+              key={`${event.title}-${index}`}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}

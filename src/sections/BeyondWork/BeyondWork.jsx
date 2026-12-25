@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
-import memories from "../../data/memories";
+import memoriesContent from "../../data/memories";
 import "./beyondWork.css";
 
 const BeyondWork = () => {
+  const { heading, description, items } = memoriesContent;
+
   return (
     <section id="beyond" className="beyond-section">
       <div className="container">
@@ -12,14 +14,14 @@ const BeyondWork = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            Beyond The Screen
+            {heading}
           </motion.h2>
 
-          <p>Moments, experiences, and memories that shaped the journey.</p>
+          <p>{description}</p>
         </div>
 
         <div className="memory-grid">
-          {memories.map((memory, index) => (
+          {items.map((memory, index) => (
             <motion.div
               className="memory-card"
               key={index}

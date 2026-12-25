@@ -117,3 +117,25 @@
     opacity: 1;
     bottom: -30px;
 }
+
+@media (max-width: 600px) {
+    .contact-section {
+        padding: 88px 5%;
+    }
+
+    .contact-section p {
+        margin-bottom: 36px;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .contact-grid a {
+        min-height: 52px;
+        padding: 14px 16px;
+    }
+}

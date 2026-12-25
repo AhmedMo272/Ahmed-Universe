@@ -3,9 +3,15 @@ import "./hero.css";
 import { useEffect, useState } from "react";
 import Particles from "../../components/animations/Particles";
 import { useUniverse } from "../../context/UniverseContext";
+import heroContent from "../../data/hero";
+import universeModes from "../../data/universeModes";
 
 const Hero = () => {
-  const { activeMode } = useUniverse();
+  const { activeMode, hasSelectedMode } = useUniverse();
+  const careerCv = {
+    label: activeMode.cvLabel || universeModes.generalCvLabel,
+    url: activeMode.cvUrl || universeModes.generalCvUrl,
+  };
 
   const [position, setPosition] = useState({
     x: 0,
@@ -40,15 +46,7 @@ const Hero = () => {
     };
   }, []);
 
-  const roles = [
-    "Frontend Developer",
-    "Community Builder",
-    "Creative Strategist",
-    "Experience Designer",
-    "1000+ community applicants",
-    "68+ technical sessions",
-    "20+ organized events",
-  ];
+  const { roles } = heroContent;
 
   const [currentRole, setCurrentRole] = useState(0);
 
@@ -58,14 +56,16 @@ const Hero = () => {
     }, 2500);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [roles.length]);
 
   return (
     <section id="hero" className="hero-section">
       <div className="container">
         <div className="active-mode-badge">
           <span style={{ color: activeMode.color }}>
-            {activeMode.icon} {activeMode.title}
+            {hasSelectedMode
+              ? `${activeMode.icon} ${activeMode.title} profile`
+              : "🧭 Choose a career profile below"}
           </span>
         </div>
 
@@ -101,7 +101,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            WELCOME TO AHMED UNIVERSE
+            {heroContent.label}
           </motion.p>
 
           <motion.h1
@@ -145,20 +145,31 @@ const Hero = () => {
           >
             <button
               className="primary-btn"
-              onClick={() => scrollToSection("journey")}
+              onClick={() => scrollToSection(heroContent.primaryTarget)}
               style={{
                 background: activeMode.color,
               }}
             >
-              Explore Journey
+              {heroContent.primaryButton}
             </button>
 
             <button
               className="secondary-btn"
-              onClick={() => scrollToSection("universe")}
+              onClick={() => scrollToSection(heroContent.secondaryTarget)}
             >
-              Choose Your Path
+              {heroContent.secondaryButton}
             </button>
+            {hasSelectedMode && (
+              <a
+                className="cv-btn"
+                href={careerCv.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open the ${careerCv.label} CV`}
+              >
+                Open {careerCv.label} CV
+              </a>
+            )}
           </motion.div>
         </div>
         <div className="linespace"></div>

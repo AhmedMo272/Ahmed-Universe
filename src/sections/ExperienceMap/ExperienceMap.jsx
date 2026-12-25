@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
-import experienceMap from "../../data/experienceMap";
+import experienceMapContent from "../../data/experienceMap";
 import "./experienceMap.css";
 
 const ExperienceMap = () => {
+  const { heading, description, items } = experienceMapContent;
+
   return (
     <section className="map-section">
       <div className="container">
@@ -12,12 +14,13 @@ const ExperienceMap = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            Connected Experiences
+            {heading}
           </motion.h2>
+          <p className="map-description">{description}</p>
         </div>
 
         <div className="map-container">
-          {experienceMap.map((item, index) => (
+          {items.map((item, index) => (
             <motion.div
               key={index}
               className="map-node"
@@ -32,6 +35,8 @@ const ExperienceMap = () => {
               <h3>{item.title}</h3>
 
               <span>{item.type}</span>
+
+              <p className="map-connections">{item.connections.join(" · ")}</p>
             </motion.div>
           ))}
         </div>

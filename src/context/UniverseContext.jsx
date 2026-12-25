@@ -3,11 +3,13 @@ import { createContext, useContext, useState } from "react";
 const UniverseContext = createContext();
 
 const defaultMode = {
-  title: "Select Your Universe",
-  subtitle: "Choose a character to begin",
-  description: "Click one of the universes to activate your world.",
+  id: "",
+  title: "Ahmed Mohamed",
+  subtitle: "Product · Projects · Events · Digital Experiences",
+  description:
+    "Choose a career profile below to explore relevant strengths, projects, and experience. Each profile opens its matching CV.",
   color: "#64748b",
-  icon: "🌌",
+  icon: "🧭",
 };
 
 export const UniverseProvider = ({ children }) => {

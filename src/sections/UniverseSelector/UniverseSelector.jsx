@@ -1,15 +1,15 @@
 import { motion } from "framer-motion";
-import universeModes from "../../data/universeModes";
 import "./universeSelector.css";
 import { useUniverse } from "../../context/UniverseContext";
+import universeContent from "../../data/universeModes";
 
 const UniverseSelector = () => {
   const { activeMode, setActiveMode } = useUniverse();
+  const { label, headingFirst, headingSecond, intro, modes } = universeContent;
 
   return (
     <section id="universe" className="universe-section">
       <div className="container">
-        {/* HEADER */}
         <div className="universe-header">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -18,7 +18,7 @@ const UniverseSelector = () => {
             viewport={{ once: true }}
             className="section-label"
           >
-            MULTIVERSE ACCESS
+            {label}
           </motion.p>
 
           <motion.h2
@@ -27,36 +27,31 @@ const UniverseSelector = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            Choose Which Ahmed
+            {headingFirst}
             <br />
-            You Want To Explore
+            {headingSecond}
           </motion.h2>
+          <p className="universe-intro">{intro}</p>
         </div>
 
-        {/* GRID */}
         <div className="universe-grid">
-          {universeModes.map((mode, index) => (
-            <motion.div
-              key={index}
+          {modes.map((mode) => (
+            <motion.button
+              key={mode.id}
+              type="button"
               className={`universe-card ${
-                activeMode.title === mode.title ? "active" : ""
+                activeMode.id === mode.id ? "active" : ""
               }`}
+              aria-pressed={activeMode.id === mode.id}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.5 }}
               viewport={{ once: true }}
-              onClick={() => {
-                setActiveMode(mode);
-
-                document.body.style.transition = "all 0.5s ease";
-
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              whileHover={{ y: -10, scale: 1.02 }}
+              onClick={() => setActiveMode(mode)}
               style={{
                 "--card-color": mode.color,
                 border:
-                  activeMode.title === mode.title
+                  activeMode.id === mode.id
                     ? `1px solid ${mode.color}`
                     : "",
               }}
@@ -70,7 +65,15 @@ const UniverseSelector = () => {
               <h4>{mode.subtitle}</h4>
 
               <p>{mode.description}</p>
-            </motion.div>
+
+              <span className="career-cv-hint">
+                Matching CV: {mode.cvLabel || universeContent.generalCvLabel}
+              </span>
+
+              {activeMode.id === mode.id && (
+                <span className="career-selected">Selected profile</span>
+              )}
+            </motion.button>
           ))}
         </div>
       </div>

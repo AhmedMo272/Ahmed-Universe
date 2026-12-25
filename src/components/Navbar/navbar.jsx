@@ -61,9 +61,15 @@ const Navbar = () => {
         ))}
       </div>
 
-      <div className="mobile-toggle" onClick={() => setOpen(!open)}>
+      <button
+        className="mobile-toggle"
+        type="button"
+        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
         {open ? <HiX /> : <HiOutlineMenuAlt3 />}
-      </div>
+      </button>
     </nav>
   );
 };

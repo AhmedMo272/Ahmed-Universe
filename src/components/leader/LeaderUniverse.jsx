@@ -1,47 +1,32 @@
 import "./leaderUniverse.css";
-import leadershipData from "../../data/leadershipData";
-import leaderData from "../../data/leaderData";
 import { motion } from "framer-motion";
 import { useUniverse } from "../../context/UniverseContext";
+import leaderData from "../../data/leaderData";
+import leadershipData from "../../data/leadershipData";
 
 const LeaderUniverse = () => {
   const { activeMode } = useUniverse();
 
-  // Defensive guards for imported data (avoid runtime crashes)
-  const leaders = Array.isArray(leadershipData) ? leadershipData : [];
-  if (!Array.isArray(leadershipData)) {
-    // eslint-disable-next-line no-console
-    console.error("leadershipData is not an array:", leadershipData);
-  }
+  const content = { ...leaderData, ...leadershipData };
 
-  const safeLeaderData = leaderData || {
-    stats: [],
-    partners: [],
-    collaborations: [],
-    projects: [],
-  };
-
-  if (activeMode.title !== "Leader") return null;
+  if (activeMode.id !== "leader") return null;
 
   return (
     <section className="leader-section">
       <div className="container">
         <div className="leader-command-center">
-          <span>PRESIDENT MODE ACTIVATED</span>
+          <span>{content.eyebrow}</span>
 
           <h2>
-            Building Communities.
+            {content.headingFirst}
             <br />
-            Creating Opportunities.
+            {content.headingSecond}
           </h2>
 
-          <p>
-            Leading 16 technical tracks, managing partnerships, building
-            collaborations, and empowering future talents.
-          </p>
+          <p>{content.description}</p>
         </div>
         <div className="leader-grid">
-          {leaders.map((item, index) => (
+          {content.roles.map((item, index) => (
             <motion.div
               key={index}
               className="leader-card"
@@ -65,7 +50,7 @@ const LeaderUniverse = () => {
         </div>
         <div className="space"></div>
         <div className="leader-stats">
-          {safeLeaderData.stats.map((stat, index) => (
+          {content.stats.map((stat, index) => (
             <motion.div
               key={index}
               className="leader-stat-card"
@@ -80,10 +65,10 @@ const LeaderUniverse = () => {
 
         <div className="leader-details">
           <div className="impact-card">
-            <h3>Strategic Partners</h3>
+            <h3>{content.partnersHeading}</h3>
 
             <div className="leader-pill-list">
-              {safeLeaderData.partners.map((partner, index) => (
+              {content.partners.map((partner, index) => (
                 <span key={index} className="leader-pill">
                   {partner}
                 </span>
@@ -92,10 +77,10 @@ const LeaderUniverse = () => {
           </div>
 
           <div className="impact-card">
-            <h3>Major Collaborations</h3>
+            <h3>{content.collaborationsHeading}</h3>
 
             <div className="collab-timeline">
-              {safeLeaderData.collaborations.map((item, index) => (
+              {content.collaborations.map((item, index) => (
                 <div key={index} className="collab-item">
                   <div className="collab-dot"></div>
                   <span>{item}</span>
@@ -105,10 +90,10 @@ const LeaderUniverse = () => {
           </div>
 
           <div className="impact-card">
-            <h3>Projects Built</h3>
+            <h3>{content.projectsHeading}</h3>
 
             <div className="leader-projects">
-              {safeLeaderData.projects.map((project, index) => (
+              {content.projects.map((project, index) => (
                 <div key={index} className="leader-project-card">
                   <div className="project-tag">🚀 Community Project</div>
 

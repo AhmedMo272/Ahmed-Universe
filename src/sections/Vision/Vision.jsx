@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
 import "./vision.css";
+import visionContent from "../../data/vision";
 
 const Vision = () => {
+  const content = visionContent;
+
   const scrollToSection = (id) => {
     const section = document.getElementById(id);
     if (section) {
@@ -22,36 +25,32 @@ const Vision = () => {
           transition={{ duration: 1 }}
           viewport={{ once: true }}
         >
-          <p className="vision-label">THE NEXT CHAPTER</p>
+          <p className="vision-label">{content.label}</p>
 
           <h2>
-            Let’s Build
+            {content.headingFirst}
             <br />
-            Something Meaningful.
+            {content.headingSecond}
           </h2>
 
-          <p className="vision-text">
-            I’m passionate about building experiences that connect technology,
-            creativity, leadership, and human impact into something people
-            genuinely remember.
-          </p>
+          <p className="vision-text">{content.description}</p>
 
           <div className="vision-buttons">
             <button
               className="vision-primary"
               onClick={() => {
-                scrollToSection("contact");
+                scrollToSection(content.primaryTarget);
               }}
             >
-              Start a Conversation
+              {content.primaryButton}
             </button>
 
             <a
-              href="https://github.com/AhmedMo272"
+              href={content.secondaryLink}
               target="_blank"
               className="vision-secondary"
             >
-              Explore My Work
+              {content.secondaryButton}
             </a>
           </div>
         </motion.div>

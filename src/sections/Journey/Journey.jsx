@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
-import journey from "../../data/journey";
+import journeyContent from "../../data/journey";
 import "./journey.css";
 
 const Journey = () => {
+  const { label, headingFirst, headingSecond, items } = journeyContent;
+
   return (
     <section id="journey" className="journey-section">
       <div className="container">
@@ -13,7 +15,7 @@ const Journey = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            THE EVOLUTION
+            {label}
           </motion.p>
 
           <motion.h2
@@ -21,15 +23,15 @@ const Journey = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            A Journey Of Building
+            {headingFirst}
             <br />
-            Experiences & Impact
+            {headingSecond}
           </motion.h2>
         </div>
         <div className="timeline">
           <div className="timeline-line"></div>
 
-          {journey.map((item, index) => (
+          {items.map((item, index) => (
             <motion.div
               className={`timeline-item ${index % 2 === 0 ? "left" : "right"}`}
               key={index}

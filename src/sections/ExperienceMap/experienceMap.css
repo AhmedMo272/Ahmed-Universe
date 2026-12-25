@@ -6,7 +6,14 @@
 
 .map-header h2 {
     font-size: clamp(2.5rem, 6vw, 5rem);
-    margin-bottom: 80px;
+    margin-bottom: 16px;
+}
+
+.map-description {
+    max-width: 640px;
+    margin: 0 auto 64px;
+    color: #cbd5e1;
+    line-height: 1.7;
 }
 
 .map-container {
@@ -41,4 +48,11 @@
 
 .map-node span {
     color: #94a3b8;
+}
+
+.map-connections {
+    margin: 14px 0 0;
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    line-height: 1.5;
 }

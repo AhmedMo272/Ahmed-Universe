@@ -15,8 +15,10 @@ import Abilities from "./sections/abilities/Abilities";
 import Events from "./sections/events/Events";
 import { useUniverse } from "./context/UniverseContext";
 import LeaderUniverse from "./components/leader/LeaderUniverse";
+import { Route, Routes } from "react-router-dom";
+import EventsDashboard from "./sections/events/EventsDashboard";
 
-function App() {
+function Website() {
   useLenis();
   const { activeMode } = useUniverse();
 
@@ -30,8 +32,8 @@ function App() {
         <Hero />
         <UniverseSelector />
         <Abilities />
-        {activeMode.title === "Operator" && <Events />}
-        {activeMode.title === "Leader" && <LeaderUniverse />}
+        {activeMode.id === "operator" && <Events />}
+        {activeMode.id === "leader" && <LeaderUniverse />}
         <Journey />
         <ExperienceMap />
         <Projects />
@@ -40,6 +42,15 @@ function App() {
         <Contact />
       </MainLayout>
     </>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/admin" element={<EventsDashboard />} />
+      <Route path="*" element={<Website />} />
+    </Routes>
   );
 }
 

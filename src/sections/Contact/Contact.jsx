@@ -1,62 +1,35 @@
 import "./contact.css";
 import { useUniverse } from "../../context/UniverseContext";
+import contactContent from "../../data/contact";
+import universeModes from "../../data/universeModes";
 
 const Contact = () => {
   const { activeMode } = useUniverse();
-
-  const links = [
-    {
-      label: "Email Me",
-      href: "mailto:ahmedmadamohamed0@gmail.com",
-      desc: "Direct communication channel",
-      icon: "📩",
-    },
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/ahmed-mohamed-123900271",
-      desc: "Professional network access",
-      icon: "💼",
-    },
-    {
-      label: "GitHub",
-      href: "https://github.com/AhmedMo272",
-      desc: "Code universe & projects",
-      icon: "💻",
-    },
-    {
-      label: "Behance",
-      href: "https://www.behance.net/ahmedmohamed646",
-      desc: "Creative dimension showcase",
-      icon: "🎨",
-    },
-    {
-      label: "CV",
-      href: "https://drive.google.com/drive/folders/1OCTGsb5Cpieh8kc7e3kpE1ueLpeb1vjb?usp=sharing",
-      desc: "Professional journey overview",
-      icon: "📄",
-    },
-  ];
+  const careerCv = {
+    label: activeMode.cvLabel || universeModes.generalCvLabel,
+    url: activeMode.cvUrl || universeModes.generalCvUrl,
+  };
+  const { heading, description, links } = contactContent;
 
   return (
     <section id="contact" className="contact-section">
       <div className="container">
         <h2>
-          Let’s Build Something Together
+          {heading}
           <span style={{ color: activeMode.color, marginLeft: "10px" }}>
             {activeMode.icon}
           </span>
         </h2>
 
         <p>
-          Whether it’s tech, leadership, or events — I’m always open to
-          opportunities.
+          {description}
         </p>
 
         <div className="contact-grid">
           {links.map((item, i) => (
             <a
               key={i}
-              href={item.href}
+              href={item.label === "CV" ? careerCv.url : item.href}
               target="_blank"
               rel="noreferrer"
               style={{
@@ -65,7 +38,7 @@ const Contact = () => {
               data-tooltip={item.desc}
             >
               <span className="contact-icon">{item.icon}</span>
-              {item.label}
+              {item.label === "CV" ? `${careerCv.label} CV` : item.label}
             </a>
           ))}
         </div>

@@ -1,51 +1,51 @@
-const journey = [
-  {
-    year: "2023",
-    title: "The Beginning",
-    subtitle: "Starting The Journey",
-    description:
-      "Started exploring leadership, teamwork, and the foundations of professional growth through student activities and communities.",
-  },
-
-  {
-    year: "2024",
-    title: "Leadership Discovery",
-    subtitle: "HR & Community Building",
-    description:
-      "Led teams, conducted interviews, managed recruitment systems, and discovered a passion for building communities and helping people grow.",
-  },
-
-  {
-    year: "2025",
-    title: "The Tech Shift",
-    subtitle: "Frontend & Digital Experiences",
-    description:
-      "Transitioned deeply into frontend development, creating modern React applications and interactive user experiences.",
-  },
-
-  {
-    year: "2025",
-    title: "Operating Experiences",
-    subtitle: "Events & Real-World Operations",
-    description:
-      "Participated in organizing major conferences, summits, and large-scale events serving thousands of attendees.",
-  },
-
-  {
-    year: "2026",
-    title: "Building Systems",
-    subtitle: "Communities, Products & Impact",
-    description:
-      "Started leading large technology communities, building operational systems, partnerships, and scalable digital experiences.",
-  },
-
-  {
-    year: "Future",
-    title: "Beyond Boundaries",
-    subtitle: "Vision, Innovation & Impact",
-    description:
-      "Building toward a future where technology, creativity, and leadership merge to create meaningful impact on a larger scale.",
-  },
-];
+const journey = {
+  label: "THE EVOLUTION",
+  headingFirst: "From Team Leadership",
+  headingSecond: "To Products & Event Operations",
+  items: [
+    {
+      year: "2023",
+      title: "The Beginning",
+      subtitle: "Computer Science & Student Activities",
+      description:
+        "Started a B.Sc. in Computer Science at Modern Academy and began developing teamwork and leadership skills through student communities.",
+    },
+    {
+      year: "2024",
+      title: "People & Community Work",
+      subtitle: "HR, Recruitment & Team Support",
+      description:
+        "Joined student organizations, supported recruitment and interviews, and developed a foundation in team development and community building.",
+    },
+    {
+      year: "2025",
+      title: "Leading People",
+      subtitle: "MSP CU HR Director",
+      description:
+        "Led a 30-member HR team and participated in 300+ interviews, supporting recruitment, team development, and performance evaluation.",
+    },
+    {
+      year: "2025–2026",
+      title: "Community Leadership",
+      subtitle: "MSP CU President",
+      description:
+        "Led a technology community across 16 tracks and 68+ sessions, built partnerships, and launched digital registration and community systems.",
+    },
+    {
+      year: "2026",
+      title: "Building & Coordinating",
+      subtitle: "FIT-OUT SCHOOL, Products & Events",
+      description:
+        "Helped develop FIT-OUT SCHOOL, built a quotation workflow application for Rahal Designs, supported early planning for a summit, and took on event operations and team leadership.",
+    },
+    {
+      year: "Future",
+      title: "Beyond Boundaries",
+      subtitle: "Technology, Products & Experiences",
+      description:
+        "Continuing to grow across product thinking, project coordination, digital development, and event operations.",
+    },
+  ],
+};
 
 export default journey;

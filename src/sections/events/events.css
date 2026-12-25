@@ -1,8 +1,12 @@
 .events-section {
-    padding: 140px 8%;
+    padding: clamp(72px, 7vw, 140px) clamp(24px, 5vw, 96px);
     background: #070B1A;
     position: relative;
     overflow: hidden;
+}
+
+.events-section .container {
+    width: min(1600px, 100%);
 }
 
 .events-header {

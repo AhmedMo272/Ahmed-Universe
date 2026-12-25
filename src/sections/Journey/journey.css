@@ -116,13 +116,17 @@
     }
 
     .timeline-item {
-        width: 100%;
+        width: calc(100% - 70px);
         left: 0 !important;
-        padding-left: 70px;
-        padding-right: 0;
+        margin-left: 70px;
+        padding: 24px 0;
     }
 
     .timeline-dot {
-        left: 10px !important;
+        left: -60px !important;
+    }
+
+    .timeline-card {
+        padding: 24px;
     }
 }

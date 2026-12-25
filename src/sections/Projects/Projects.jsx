@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
-import projects from "../../data/projects";
+import projectsContent from "../../data/projects";
 import "./projects.css";
 
 const Projects = () => {
+  const { heading, intro, items } = projectsContent;
+
   return (
     <section id="projects" className="projects-section">
       <div className="projects-header">
@@ -12,14 +14,14 @@ const Projects = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            Selected Works
+            {heading}
           </motion.h2>
 
-          <p>Case studies of products & systems I built</p>
+          <p>{intro}</p>
         </div>
 
         <div className="projects-grid">
-          {projects.map((project, index) => (
+          {items.map((project, index) => (
             <motion.div
               key={index}
               className="project-card"
@@ -48,9 +50,11 @@ const Projects = () => {
 
               <div className="project-impact">🚀 {project.impact}</div>
 
-              <a href={project.link} target="_blank">
-                View Project →
-              </a>
+              {project.link && (
+                <a href={project.link} target="_blank" rel="noreferrer">
+                  View Project →
+                </a>
+              )}
             </motion.div>
           ))}
         </div>
